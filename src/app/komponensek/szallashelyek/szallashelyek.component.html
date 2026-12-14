@@ -1,0 +1,55 @@
+<div class="oldal-fejlec">
+  <div>
+    <h1>Szálláshelyek</h1>
+    <p>A felvett szálláshelyek listája.</p>
+  </div>
+  <a class="fo-gomb" routerLink="/szallashelyek/uj">Új szálláshely</a>
+</div>
+
+<section class="szurok">
+  <input type="search" placeholder="Keresés név alapján..." [(ngModel)]="nevKereses" (ngModelChange)="frissit()">
+  <select aria-label="Kategória szűrése" [(ngModel)]="kategoria" (ngModelChange)="frissit()">
+    <option value="">Minden kategória</option>
+    @for (elem of kategoriak; track elem.ertek) {
+      <option [value]="elem.ertek">{{ elem.nev }}</option>
+    }
+  </select>
+</section>
+
+@if (hibaUzenet) {
+  <div class="hiba-doboz">{{ hibaUzenet }}</div>
+}
+@if (betoltes) {
+  <p class="allapot-szoveg">Szálláshelyek betöltése...</p>
+}
+@if (!betoltes && szallashelyek().length) {
+  <div class="tabla-gorgeto">
+    <table>
+      <thead>
+        <tr>
+          <th>Név</th>
+          <th>Város</th>
+          <th>Kategória</th>
+          <th>Műveletek</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (szallashely of szallashelyek(); track szallashely.id) {
+          <tr>
+            <td>{{ szallashely.name }}</td>
+            <td>{{ szallashely.location }}</td>
+            <td>{{ kategoriaNeve(szallashely.category) }}</td>
+            <td>
+              <div class="kartya-gombok">
+                <a class="masodlagos-gomb" [routerLink]="['/szallashelyek', szallashely.id, 'szerkesztes']">Szerkesztés</a>
+                <button class="torles-gomb" type="button" (click)="torles(szallashely)">Törlés</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (!betoltes && !hibaUzenet) {
+  <div class="ures-oldal">Nincs a keresésnek megfelelő szálláshely.</div>
+}

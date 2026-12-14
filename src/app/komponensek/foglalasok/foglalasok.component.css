@@ -1,0 +1,142 @@
+.oldal-fejlec {
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.oldal-fejlec p {
+  margin: 5px 0 0;
+  color: #555;
+}
+
+.statisztika-racs {
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.foglalas-panel {
+  border: 1px solid #aaa;
+  background: #fff;
+}
+
+.panel-fejlec {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #bbb;
+  background: #f2f2f2;
+}
+
+.panel-fejlec h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.panel-fejlec span {
+  color: #555;
+  font-size: 12px;
+}
+
+select {
+  min-width: 160px;
+  min-height: 32px;
+  padding: 5px 7px;
+  border: 1px solid #999;
+  background: #fff;
+}
+
+.tabla-gorgeto {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #bbb;
+  font-size: 12px;
+}
+
+th {
+  background: #e7e7e7;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.vendeg-nev {
+  min-width: 130px;
+  font-weight: bold;
+}
+
+.statusz-cimke {
+  white-space: nowrap;
+}
+
+.muvelet-gombok {
+  min-width: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.muvelet-gombok button {
+  padding: 5px 7px;
+  border: 1px solid #999;
+  background: #e8e8e8;
+  color: #222;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.muvelet-gombok button:hover {
+  background: #d8d8d8;
+}
+
+.ures-lista {
+  padding: 15px 10px;
+  color: #555;
+  font-size: 13px;
+}
+
+.hiba-doboz {
+  margin: 10px;
+  padding: 8px;
+  border: 1px solid #c99;
+  background: #fff1f1;
+  color: #900;
+}
+
+.allapot-szoveg {
+  padding: 0 10px;
+  color: #555;
+}
+
+@media (max-width: 800px) {
+  .statisztika-racs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .panel-fejlec {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  select {
+    width: 100%;
+  }
+}

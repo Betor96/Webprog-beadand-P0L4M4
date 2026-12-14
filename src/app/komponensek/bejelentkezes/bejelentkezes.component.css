@@ -1,0 +1,86 @@
+.belepes-oldal {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+}
+
+.belepes-kartya {
+  width: 340px;
+  max-width: 100%;
+  padding: 22px;
+  border: 1px solid #999;
+  background: #fff;
+}
+
+.logo-jel {
+  display: none;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 23px;
+}
+
+.alcim {
+  margin: 8px 0 20px;
+  text-align: center;
+  color: #555;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  margin-top: 5px;
+}
+
+input {
+  width: 100%;
+  height: 34px;
+  padding: 6px;
+  border: 1px solid #999;
+  background: #fff;
+}
+
+.mezo-hiba, .hiba-uzenet {
+  color: #900;
+  font-size: 12px;
+}
+
+.hiba-uzenet {
+  padding: 8px;
+  border: 1px solid #c99;
+  background: #fff1f1;
+}
+
+.fo-gomb {
+  min-height: 34px;
+  margin-top: 10px;
+  border: 1px solid #888;
+  background: #e5e5e5;
+  color: #222;
+}
+
+.fo-gomb:hover {
+  background: #d8d8d8;
+}
+
+.fo-gomb:disabled {
+  opacity: .65;
+}
+
+.teszt-adat {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+  color: #444;
+  text-align: center;
+  font-size: 12px;
+}

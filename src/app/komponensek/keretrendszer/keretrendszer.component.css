@@ -1,0 +1,128 @@
+.alkalmazas {
+  min-height: 100vh;
+  display: flex;
+}
+
+.oldalsav {
+  width: 190px;
+  flex: 0 0 190px;
+  min-height: 100vh;
+  padding: 15px 10px;
+  background: #e7e7e7;
+  border-right: 1px solid #999;
+}
+
+.marka {
+  display: block;
+  margin-bottom: 24px;
+  padding: 5px;
+  color: #222;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-cim {
+  margin: 0 5px 8px;
+  color: #444;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+}
+
+nav a {
+  padding: 9px 7px;
+  border-bottom: 1px solid #c5c5c5;
+  color: #222;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #d8d8d8;
+}
+
+nav a.aktiv {
+  background: #d0d0d0;
+  font-weight: bold;
+}
+
+.oldalsav-alja {
+  margin-top: 25px;
+  padding: 10px 5px;
+  border-top: 1px solid #b5b5b5;
+  color: #444;
+  font-size: 12px;
+}
+
+.fo-resz {
+  min-width: 0;
+  flex: 1;
+}
+
+.fejlec {
+  min-height: 48px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f1f1;
+  border-bottom: 1px solid #aaa;
+}
+
+.kijelentkezes {
+  padding: 5px 9px;
+  border: 1px solid #888;
+  background: #e5e5e5;
+  color: #222;
+}
+
+.kijelentkezes:hover {
+  background: #d8d8d8;
+}
+
+.tartalom {
+  width: 100%;
+  max-width: 1150px;
+  padding: 20px;
+}
+
+@media (max-width: 700px) {
+  .alkalmazas {
+    display: block;
+  }
+
+  .oldalsav {
+    width: 100%;
+    min-height: auto;
+    padding: 8px 10px;
+    border-right: 0;
+    border-bottom: 1px solid #999;
+  }
+
+  .marka {
+    margin-bottom: 10px;
+  }
+
+  .menu-cim, .oldalsav-alja {
+    display: none;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    padding: 8px;
+    border: 1px solid #bbb;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tartalom {
+    padding: 14px 10px;
+  }
+}

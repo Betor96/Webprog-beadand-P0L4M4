@@ -1,0 +1,30 @@
+<div class="belepes-oldal">
+  <section class="belepes-kartya">
+    <div class="logo-jel">S</div>
+    <h1>StayAdmin</h1>
+    <p class="alcim">Szálláshelyek egyszerű kezelése</p>
+
+    <form [formGroup]="urlap" (ngSubmit)="belepes()">
+      <label for="felhasznalonev">Felhasználónév</label>
+      <input id="felhasznalonev" type="text" formControlName="felhasznalonev" autocomplete="username" placeholder="Felhasználónév">
+      @if (urlap.controls.felhasznalonev.touched && urlap.controls.felhasznalonev.invalid) {
+        <small class="mezo-hiba">A felhasználónév megadása kötelező.</small>
+      }
+
+      <label for="jelszo">Jelszó</label>
+      <input id="jelszo" type="password" formControlName="jelszo" autocomplete="current-password" placeholder="Jelszó">
+      @if (urlap.controls.jelszo.touched && urlap.controls.jelszo.invalid) {
+        <small class="mezo-hiba">A jelszó megadása kötelező.</small>
+      }
+
+      @if (hibaUzenet) {
+        <div class="hiba-uzenet">{{ hibaUzenet }}</div>
+      }
+
+      <button class="fo-gomb belepes-gomb" type="submit" [disabled]="kuldesFolyamatban">
+        {{ kuldesFolyamatban ? 'Bejelentkezés...' : 'Bejelentkezés' }}
+      </button>
+    </form>
+    <div class="teszt-adat">Teszt belépés: <strong>Admin</strong> / <strong>1234</strong></div>
+  </section>
+</div>

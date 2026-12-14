@@ -1,0 +1,159 @@
+.oldal-fejlec {
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.oldal-fejlec p {
+  margin: 5px 0 0;
+  color: #555;
+}
+
+.szerkeszto-panel {
+  max-width: 760px;
+  padding: 16px;
+  border: 1px solid #aaa;
+  background: #fff;
+}
+
+.urlap-mezok {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mezocsoport {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+label span {
+  color: #900;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-height: 33px;
+  padding: 6px 7px;
+  border: 1px solid #999;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+}
+
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.mezocsoport small, td small {
+  color: #900;
+  font-size: 12px;
+}
+
+.arak-resz {
+  margin-top: 18px;
+}
+
+.arak-resz h2 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.arak-resz p {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 13px;
+}
+
+.tabla-gorgeto {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 7px;
+  border: 1px solid #bbb;
+  font-size: 13px;
+}
+
+th {
+  background: #e7e7e7;
+}
+
+td input {
+  min-width: 100px;
+}
+
+.urlap-alja {
+  margin-top: 17px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.urlap-alja > span {
+  color: #555;
+  font-size: 12px;
+}
+
+.urlap-alja > div {
+  display: flex;
+  gap: 6px;
+}
+
+.megse-gomb, .mentes-gomb {
+  padding: 6px 10px;
+  border: 1px solid #888;
+  background: #e8e8e8;
+  color: #222;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mentes-gomb:hover, .megse-gomb:hover {
+  background: #d8d8d8;
+}
+
+.mentes-gomb:disabled {
+  opacity: .65;
+}
+
+.hiba-doboz {
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #c99;
+  background: #fff1f1;
+  color: #900;
+  font-size: 13px;
+}
+
+.allapot-szoveg {
+  color: #555;
+}
+
+@media (max-width: 560px) {
+  .urlap-alja {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

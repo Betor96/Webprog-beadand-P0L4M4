@@ -1,0 +1,78 @@
+<div class="oldal-fejlec">
+  <div>
+    <h1>Foglalások</h1>
+    <p>A beérkezett foglalások áttekintése és kezelése.</p>
+  </div>
+</div>
+
+<div class="statisztika-racs">
+  <app-statisztika-kartya cim="Összes foglalás" [ertek]="osszesDb()" />
+  <app-statisztika-kartya cim="Függőben" [ertek]="fuggoDb()" />
+  <app-statisztika-kartya cim="Visszaigazolt" [ertek]="visszaigazoltDb()" />
+  <app-statisztika-kartya cim="Lemondva" [ertek]="lemondottDb()" />
+</div>
+
+<section class="foglalas-panel">
+  <div class="panel-fejlec">
+    <div>
+      <h2>Foglalási lista</h2>
+      <span>{{ szurtFoglalasok().length }} foglalás</span>
+    </div>
+    <select aria-label="Szűrés státusz alapján" [ngModel]="kivalasztottStatusz()" (ngModelChange)="kivalasztottStatusz.set($event)">
+      <option value="">Összes státusz</option>
+      <option value="Pending">Függőben</option>
+      <option value="Confirmed">Visszaigazolt</option>
+      <option value="Cancelled">Lemondva</option>
+    </select>
+  </div>
+
+  @if (hibaUzenet) {
+    <div class="hiba-doboz">{{ hibaUzenet }}</div>
+  }
+  @if (betoltes) {
+    <p class="allapot-szoveg">Foglalások betöltése...</p>
+  }
+  @if (!betoltes && szurtFoglalasok().length) {
+    <div class="tabla-gorgeto">
+      <table>
+        <thead>
+          <tr>
+            <th>Vendég</th>
+            <th>Szálláshely</th>
+            <th>Érkezés</th>
+            <th>Távozás</th>
+            <th>Státusz</th>
+            <th>Műveletek</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (foglalas of szurtFoglalasok(); track foglalas.id) {
+            <tr>
+              <td class="vendeg-nev">{{ foglalas.guestName }}</td>
+              <td>{{ foglalas.propertyName }}</td>
+              <td>{{ foglalas.start | date:'yyyy.MM.dd' }}</td>
+              <td>{{ foglalas.end | date:'yyyy.MM.dd' }}</td>
+              <td>
+                <span class="statusz-cimke" [class.fuggo]="foglalas.status === 'Pending'" [class.visszaigazolt]="foglalas.status === 'Confirmed'" [class.lemondott]="foglalas.status === 'Cancelled'">
+                  {{ statuszNeve(foglalas.status) }}
+                </span>
+              </td>
+              <td>
+                <div class="muvelet-gombok">
+                  @if (foglalas.status === 'Pending') {
+                    <button class="elfogad-gomb" type="button" (click)="visszaigazolas(foglalas)">Visszaigazolás</button>
+                  }
+                  @if (foglalas.status === 'Pending' || foglalas.status === 'Confirmed') {
+                    <button class="lemond-gomb" type="button" (click)="lemondas(foglalas)">Lemondás</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (!betoltes && !hibaUzenet) {
+    <div class="ures-lista">Nincs a kiválasztott státusznak megfelelő foglalás.</div>
+  }
+</section>
